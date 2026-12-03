@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "DieHard Fan App"
+title: "Makeup Genius App"
 permalink: /_posts
 ---
 
