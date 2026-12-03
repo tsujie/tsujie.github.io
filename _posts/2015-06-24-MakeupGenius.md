@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Makeup Genius App"
-permalink: /_posts
+permalink: /_posts/MakeupGenius
 ---
 
 We built Makeup Genius, designed for L’Oreal Paris

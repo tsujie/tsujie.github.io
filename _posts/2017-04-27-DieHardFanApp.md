@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "DieHard Fan App"
-permalink: /_posts
+permalink: /_posts/DieHardFanApp
 ---
 
 We published DieHard Fan App for Nissan
