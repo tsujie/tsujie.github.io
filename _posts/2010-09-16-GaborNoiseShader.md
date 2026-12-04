@@ -14,6 +14,6 @@ permalink: /_posts/MotionTool
 We implement the Gabor noise presented in recent SIGGRAPH paper
 
 ### UI
-![Gabor network]({{ '/assets/images/gabor_network.png' | relative_url }})
+![Gabor network]({{ '/assets/images/graph_network.png' | relative_url }})
 
 ![Gabor param]({{ '/assets/images/gabor_param.png' | relative_url }})
