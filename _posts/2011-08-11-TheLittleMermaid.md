@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The Little Mermaid"
-permalink: /_posts/Balloons
+permalink: /_posts/TheLittleMermaid
 ---
 
 Auryn published this iPad App for Hans Christian Andersen's The Little Mermaid. I implemented the water effects in this App.
