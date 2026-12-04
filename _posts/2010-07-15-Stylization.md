@@ -32,7 +32,7 @@ reference image -> result image
 
 ![klimt]({{ '/assets/images/klimt_style.jpg' | relative_url }})
 
-![klimt result]({{ '/assets/images/sunmaid_klimit.jpg' | relative_url }})
+![klimt result]({{ '/assets/images/sunmaid_klimt.jpg' | relative_url }})
 
 ![needle point]({{ '/assets/images/needlePoint_style.png' | relative_url }})
 
