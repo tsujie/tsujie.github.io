@@ -15,5 +15,5 @@ Style-by-Example
 ![Auryn Stylization]({{ '/assets/images/AurynStylization.png' | relative_url }})
 
 <video controls playsinline preload="metadata" style="width: 100%; max-width: 640px;">
-  <source src="{{ '/assets/videos/SWK_page58_comress.mp4' | relative_url }}" type="video/mp4">
+  <source src="{{ '/assets/videos/SWK_page58_compress.mp4' | relative_url }}" type="video/mp4">
 </video>
