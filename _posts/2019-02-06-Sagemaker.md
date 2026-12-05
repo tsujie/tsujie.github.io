@@ -31,34 +31,31 @@ Install on Dell XPS 15 9570
 12. Install docker for linux https://docs.docker.com/install/linux/docker-ce/ubuntu/
 
 13. Install nvidia-docker 
-
-
-
-```bash
-# If you have nvidia-docker 1.0 installed: we need to remove it and all existing GPU containers
-sudo docker volume ls -q -f driver=nvidia-docker | xargs -r -I{} -n1 docker ps -q -a -f volume={} | xargs -r docker rm -f
-sudo apt-get purge -y nvidia-docker
-# Add the package repositories
-curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | \
-  sudo apt-key add -
-distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
-curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | \
-  sudo tee /etc/apt/sources.list.d/nvidia-docker.list
-sudo apt-get update
-# Install nvidia-docker2 and reload the Docker daemon configuration
-sudo apt-get install -y nvidia-docker2
-sudo pkill -SIGHUP dockerd
-# Test nvidia-smi with the latest official CUDA image
-sudo docker run --runtime=nvidia --rm nvidia/cuda:9.0-base nvidia-smi
-```
+    ```bash
+    # If you have nvidia-docker 1.0 installed: we need to remove it and all existing GPU containers
+    sudo docker volume ls -q -f driver=nvidia-docker | xargs -r -I{} -n1 docker ps -q -a -f volume={} | xargs -r docker rm -f
+    sudo apt-get purge -y nvidia-docker
+    # Add the package repositories
+    curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | \
+      sudo apt-key add -
+    distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+    curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | \
+      sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+    sudo apt-get update
+    # Install nvidia-docker2 and reload the Docker daemon configuration
+    sudo apt-get install -y nvidia-docker2
+    sudo pkill -SIGHUP dockerd
+    # Test nvidia-smi with the latest official CUDA image
+    sudo docker run --runtime=nvidia --rm nvidia/cuda:9.0-base nvidia-smi
+    ```
 
 14. Create a folder and put these files into it [Dockerfile.gpu]({{ '/assets/files/Dockerfile.gpu' | relative_url }}) [sagemaker_tensorflow_container-1.0.0.tar.gz]({{ '/assets/files/sagemaker_tensorflow_container-1.0.0.tar.gz' | relative_url }}) , and run
 
-```bash
-sudo docker build -f Dockerfile.gpu -t imagemetrics/sagemaker-tensorflow-container-gpu:1.0.1 .
-```
+    ```bash
+    sudo docker build -f Dockerfile.gpu -t imagemetrics/sagemaker-tensorflow-container-gpu:1.0.1 .
+    ```
 
 15. Run docker 
-```bash
-sudo docker run --runtime=nvidia -it --name im-sagemaker-gpu -v /home/devuser/DeepLearning:/work imagemetrics/sagemaker-tensorflow-container-gpu:1.0.1 /bin/bash
-```
+    ```bash
+    sudo docker run --runtime=nvidia -it --name im-sagemaker-gpu -v /home/devuser/DeepLearning:/work imagemetrics/sagemaker-tensorflow-container-gpu:1.0.1 /bin/bash
+    ```
