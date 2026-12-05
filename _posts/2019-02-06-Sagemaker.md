@@ -34,7 +34,7 @@ Install on Dell XPS 15 9570
 
 
 
-```
+```bash
 # If you have nvidia-docker 1.0 installed: we need to remove it and all existing GPU containers
 sudo docker volume ls -q -f driver=nvidia-docker | xargs -r -I{} -n1 docker ps -q -a -f volume={} | xargs -r docker rm -f
 sudo apt-get purge -y nvidia-docker
@@ -54,11 +54,11 @@ sudo docker run --runtime=nvidia --rm nvidia/cuda:9.0-base nvidia-smi
 
 14. Create a folder and put these files into it [Dockerfile.gpu]({{ '/assets/files/Dockerfile.gpu' | relative_url }}) [sagemaker_tensorflow_container-1.0.0.tar.gz]({{ '/assets/files/sagemaker_tensorflow_container-1.0.0.tar.gz' | relative_url }}) , and run
 
-```
+```bash
 sudo docker build -f Dockerfile.gpu -t imagemetrics/sagemaker-tensorflow-container-gpu:1.0.1 .
 ```
 
 15. Run docker 
-```
+```bash
 sudo docker run --runtime=nvidia -it --name im-sagemaker-gpu -v /home/devuser/DeepLearning:/work imagemetrics/sagemaker-tensorflow-container-gpu:1.0.1 /bin/bash
 ```
