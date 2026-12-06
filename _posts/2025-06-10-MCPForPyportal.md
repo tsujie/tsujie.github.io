@@ -5,19 +5,25 @@ permalink: /_posts/PyportalMCP
 ---
 
 - If uv not installed 
+
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 - Create a project
+
 ```bash
 uv init mcp_faceware_portal
 ```
+
 - install venv
+
 ```bash
 uv venv --python 3.11
 source .venv/bin/activate
 ```
+
 - install libs
+
 ```bash
 uv add "mcp[cli]"  faceware-pyportal==1.1.0 setuptools
 
@@ -26,7 +32,9 @@ uv pip sync pyproject.toml
 # or
 uv pip install -e .
 ```
+
 The `main.py` is
+
 ```python
 from dotenv import load_dotenv
 load_dotenv()
@@ -100,7 +108,7 @@ if __name__ == "__main__":
 ```
 
 We can setup the mcp like this, e.g. cursor editor
-```
+```json
 {
 	"mcpServers": {
 		"faceware-portal": {
@@ -115,6 +123,7 @@ We can setup the mcp like this, e.g. cursor editor
 	}
 }
 ```
+
 In cursor editor chat, type
 
 ```
