@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TFJS Emscripton Performance Benchmark on Device"
-permalink: /_posts/AnnotationTool
+permalink: /_posts/TFJSEmscripton
 ---
 
 We pass `-g` compile option when builing.
