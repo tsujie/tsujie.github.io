@@ -7,6 +7,7 @@ permalink: /_posts/PerfForJetson
 We want to use `perf` to investigate the performance of our app on Nvidia Jetson device.  It seems we cannot install `perf` from apt directly. We need to build perf from source code.
 
 - Download jetson linux source  for the correct version
+
 ```
 wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v4.0/sources/public_sources.tbz2
  
