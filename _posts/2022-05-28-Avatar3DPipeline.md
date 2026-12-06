@@ -24,19 +24,30 @@ After capturing the 3D face mesh, we attach it to a 3D figurine model and print 
 
 Our Avatar3DNet model works well for portrait, smooth face pictures due to our training dataset. For general face picture, we apply this pipeline
 
-```mermaid
-graph TD;
- InputImage-->FaceAlignAndCrop-- wearing glasses -->RemoveGlasses--> CheckFacePose -- Is not front view --> FacePoseCorrection;
- FaceAlignAndCrop-- not wearing glasses --> CheckFacePose;
- FacePoseCorrection --> SuperResolution-FaceEnhance;
- SuperResolution-FaceEnhance --> Avatar3DNet;
- CheckFacePose-- Is front view --> CheckIfNeedFaceEnhance-- Face Enhance? --> SuperResolution-FaceEnhance;
- CheckIfNeedFaceEnhance-- Not need face enhance --> Avatar3DNet;
- Avatar3DNet -- good enough --> Output;
- Avatar3DNet -- not good enough --> MakeupTransfer;
- MakeupTransfer --> Avatar3DNet;
- Output --> GenerateVideo --> GenerateHighResolutionMesh;
-```
+<pre class="mermaid">
+flowchart TD
+    InputImage --> FaceAlignAndCrop
+    FaceAlignAndCrop -->|Wearing glasses| RemoveGlasses
+    RemoveGlasses --> CheckFacePose
+    FaceAlignAndCrop -->|Not wearing glasses| CheckFacePose
+    CheckFacePose -->|Not front view| FacePoseCorrection
+    FacePoseCorrection --> Enhance["Super Resolution / Face Enhance"]
+    CheckFacePose -->|Front view| CheckIfNeedFaceEnhance
+    CheckIfNeedFaceEnhance -->|Face enhancement needed| Enhance
+    CheckIfNeedFaceEnhance -->|No enhancement needed| Avatar3DNet
+    Enhance --> Avatar3DNet
+    Avatar3DNet -->|Good enough| Output
+    Avatar3DNet -->|Not good enough| MakeupTransfer
+    MakeupTransfer --> Avatar3DNet
+    Output --> GenerateVideo
+    GenerateVideo --> GenerateHighResolutionMesh
+</pre>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
 
 Raw input:
 
